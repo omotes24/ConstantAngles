@@ -1,0 +1,7 @@
+numpy
+scipy
+torch>=2.1
+torchvision        # VGG16, data_prep
+pytorch-fid        # Inception-v3
+diffusers          # VAE, DDPM, DiT
+pillow             # data_prep

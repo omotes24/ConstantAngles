@@ -1,0 +1,46 @@
+% app1.tex -- proofs
+\appendix
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{16pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother      % pages of tables begin at the top
+\section{証明}
+\label{app:proofs}
+\subsection{関係の表は, 単位の選び方によらない}
+\label{app:proof_basis}
+無秩序の共分散行列の平均を $\Cm_0$ とする. 座標をそろえた共分散行列は, $\Cm_0^{-1/2}\,\Cm\,\Cm_0^{-1/2}$ である. 特徴を逆行列をもつ行列 $\mathbf{A}$ で混ぜると, 共分散行列は $\mathbf{A}\,\Cm\,\mathbf{A}^{\top}$, 無秩序の平均は $\mathbf{A}\,\Cm_0\,\mathbf{A}^{\top}$ になる. 混ぜたあとの座標は, 混ぜる前の座標から, 次の行列で移る.
+\begin{equation}
+\Qm=(\mathbf{A}\,\Cm_0\,\mathbf{A}^{\top})^{-1/2}\,\mathbf{A}\,\Cm_0^{1/2}
+\label{eq:Q}
+\end{equation}
+$\Qm\,\Qm^{\top}=\Id$ なので, $\Qm$ は直交行列である. したがって, 座標をそろえた共分散行列は $\Qm$ で回転するだけで, その対数も同じように回転する. 位置 $\Gm_X$ は $\Qm\,\Gm_X\,\Qm^{\top}$ に移り, すべての内積 $\ov{X}{Y}$ は変わらない. 対角成分の平均を引く操作も, 回転では変わらない. 内積が変わらないので, 関係の表も変わらない. \hfill$\square$
+
+\subsection{命題\ref{prop:power}(べき乗しかない)}
+\label{app:proof_power}
+正の固有値をもつ対称行列に, 同じ大きさの, 正の固有値をもつ対称行列を対応させる連続な変え方を $\Phi$ とする. 大きさは, どれでもよい. 3つの条件は, 次のように書ける.
+\begin{align}
+\Phi(\Qm\,\Mm\,\Qm^{\top})&=\Qm\,\Phi(\Mm)\,\Qm^{\top}\label{eq:A1}\\
+\Phi\begin{pmatrix}\Mm_1&0\\0&\Mm_2\end{pmatrix}&=\begin{pmatrix}\Phi(\Mm_1)&0\\0&\Phi(\Mm_2)\end{pmatrix}\label{eq:A2}\\
+\Phi(c\,\Mm)&=b(c)\,\Phi(\Mm)\label{eq:A3}
+\end{align}
+$\Qm$ は任意の直交行列, $c$ は任意の正の数, $b(c)$ は $c$ だけで決まる正の数である.
+
+$\Mm$ の固有ベクトルを並べた直交行列を $\mathbf{V}$, 固有値を $\lambda_1,\dots,\lambda_n$ とする. 式\eqref{eq:A1}から, $\Phi(\Mm)$ は, 対角行列 $\mathrm{diag}(\lambda_1,\dots,\lambda_n)$ の移る先を $\mathbf{V}$ で回転したものである. 対角行列は, $1\times1$ の行列を並べたものなので, 式\eqref{eq:A2}を繰り返し使うと, その移る先も対角行列で, 成分は $f(\lambda_1),\dots,f(\lambda_n)$ になる. $f$ は, $1\times1$ の行列に対する $\Phi$ であり, 正の値をとる連続関数である.
+
+式\eqref{eq:A3}を $1\times1$ の行列に使うと, $f(c\lambda)=b(c)f(\lambda)$ である. $\lambda=1$ とおくと, $b(c)=f(c)/f(1)$ なので, 次が成り立つ.
+\begin{equation}
+f(c\,\lambda)\,f(1)=f(c)\,f(\lambda)
+\label{eq:cauchy}
+\end{equation}
+$h(x)=\log f(e^x)-\log f(1)$ とおくと, 式\eqref{eq:cauchy}は $h(x+y)=h(x)+h(y)$ になる. 連続な $h$ でこれを満たすのは, 比例 $h(x)=t\,x$ だけである. したがって, $f(\lambda)=f(1)\,\lambda^{t}$ であり, $a=f(1)$ とおけば, $\Phi(\Mm)=a\,\Mm^{t}$ となる. 逆に, べき乗が3つの条件を満たすことは, すぐに確かめられる. \hfill$\square$
+
+関係の表では, 対角成分を1にそろえるので, 定数 $a$ は消える.
+
+\subsection{命題\ref{prop:between}(最もよい折り合い)}
+\label{app:proof_between}
+$\log\Id$ は零行列なので, 最も小さくしたい量は, $\mathbf{S}'=\log\mathbf{S}$ と $\Mm'=\log\Mm$ を使って, 次のように変形できる.
+\begin{align}
+(1-t)\,\lVert\mathbf{S}'\rVert^2+t\,\lVert\mathbf{S}'-\Mm'\rVert^2&=\lVert\mathbf{S}'\rVert^2-2\,t\,\tr(\mathbf{S}'\Mm')+t\,\lVert\Mm'\rVert^2\nonumber\\
+&=\lVert\mathbf{S}'-t\,\Mm'\rVert^2+t\,(1-t)\,\lVert\Mm'\rVert^2
+\label{eq:square}
+\end{align}
+2つめの項は $\mathbf{S}$ によらない. 1つめの項は, $\mathbf{S}'=t\,\Mm'$ のときだけ0になる. したがって, $\mathbf{S}=\exp(t\log\Mm)$, つまり $\Mm^{t}$ である. 距離 $d$ は, 対数をとった空間のふつうの距離なので, 最短の道は, その空間の線分 $t\,\Mm'$ $(0\le t\le1)$ であり, もとの空間では $\Mm^{t}$ になる. \hfill$\square$
+
+距離に, 正の固有値をもつ対称行列の空間でよく使われる, 座標の変換によらない距離を選んでも, 答えは同じである. $\Id$ と $\Mm$ は交換するので, 2つを結ぶ最短の道も, 重みのついた平均も, $\Mm^{t}$ になる.

@@ -1,0 +1,37 @@
+% sec3.tex -- 3 関係の表
+\section{画像の集合の, 関係の表}
+\label{sec:measure}
+\subsection{集合を, 特徴の連動のしかたで表す}
+\label{sec:features}
+ネットワークに画像を1枚通し, 途中の層のすべてのチャネルについて, 特徴マップの値の平均 $m$ と標準偏差 $s$ を読む. これを, 値の偏り $\mathop{\mathrm{arsinh}}\nolimits(m/s)$ と, 強さ $\log\sqrt{m^2+s^2}$ の2つの数にする. 主成分のうち, 雑音と区別できるもの~\cite{gavish2014threshold}だけを残すと, 1枚の画像は $K$ 個の数になる. 画像の集合 $X$ は, この $K$ 個の数の共分散行列 $\Cm_X$ で表す. 何枚もの画像に共通する, チャネルどうしの連動のしかたが, 集合の特徴である. 読み方の詳細は付録\ref{app:features}に示す.
+
+\subsection{無秩序を原点にする}
+\label{sec:disorder}
+\begin{figure}[t]\centering
+\figinput{fig_table}
+\caption{\textbf{関係の表の作り方.} (a) 画像の集合と, その無秩序. 画素の並びを, 画像ごとに乱す. (b) 無秩序を原点として, 集合の位置を測る. 2つの集合の関係は, 位置のなす角のコサインで表す. (c) \nSets 種類の集合の, 関係の表. 似た集合が隣に来るように並べた.}
+\label{fig:table}
+\end{figure}
+位置を測るには, 原点がいる. 集合 $X$ のすべての画像で, 画素の場所を画像ごとに無作為に並べ替え, できた集合を $\free{X}$ と書く. これを $X$ の\term{無秩序}と呼ぶ(図\ref{fig:table}a). 色の割合は画像ごとに保たれるが, 並びの規則は何も残っていない. 集合の位置 $\Gm_X$ は, 無秩序からの離れとして, 共分散行列の対数で測る.
+\begin{equation}
+\Gm_X=\log\Cm_{\free{X}}-\log\Cm_X
+\label{eq:G}
+\end{equation}
+対数をとるのは, 特徴のばらつきが何倍になったかを, 足し算で扱うためである~\cite{arsigny2006logeuclidean}. すべての方向が同じ倍率で変わるだけの違いは, 画像の強さの違いなので, 対角成分の平均を引いておく. 座標は, すべての集合の無秩序で平均した共分散行列が単位行列になるように選ぶ. こうすると, どのネットワークも同じ基準で読める.
+
+\subsection{関係の表}
+\label{sec:table}
+2つの集合の位置の内積を $\ov{X}{Y}=\tr(\Gm_X\Gm_Y)$ と書く. 集合 $X$ と $Y$ の\term{関係}は, 無秩序から見た2つの位置のなす角のコサインとする(図\ref{fig:table}b).
+\begin{equation}
+R_N(X,Y)=\frac{\ov{X}{Y}}{\sqrt{\ov{X}{X}\,\ov{Y}{Y}}}
+\label{eq:relation}
+\end{equation}
+無秩序から見て, 2つの集合が同じ向きに離れているほど, 値は1に近い. すべての組の値を並べた行列 $\Rm_N$ が, ネットワーク $N$ の\term{関係の表}である(図\ref{fig:table}c). 対角成分は1である. 有限の枚数による雑音が値を変えないように, 内積の2つの因子は, 別の画像から求める(付録\ref{app:noise}).
+
+関係の表は, ネットワークの単位の選び方によらない. $K$ 個の特徴を, 逆行列をもつどんな線形変換で混ぜても, 表は変わらない(付録\ref{app:proof_basis}). 表が表すのは, 個々の単位の役割ではなく, 単位全体から見た世界の姿である.
+
+\subsection{調べる集合とネットワーク}
+\label{sec:objects}
+集合は, 物体, 動物, 顔, 料理, 花, 航空機, 建物, 部屋, 橋, 質感など, 題材も撮り方も違う, 広く使われる公開データセットから作った\nSets 種類である(付録\ref{app:sets}). 選んだものは, すべて結果に含めた.
+
+ネットワークは, \nNets 個を使う. 見分けることを学んだものとして, 物体の分類を学習した VGG16~\cite{simonyan2015vgg}と Inception-v3~\cite{szegedy2016inception}, ラベルを使わずに学習した DINOv2~\cite{oquab2024dinov2}, 画像と説明文の組から学習した CLIP~\cite{radford2021clip}を選んだ. 画像を作ることを学んだものとして, 画像を圧縮して元に戻す VAE~\cite{rombach2022ldm}と, ノイズを除く拡散モデル\nDiffText を選んだ. 残りの\nBeforeText 個は, 学習を始める前の, 重みが乱数のものである. 構造も, 目的も, 学習画像も違う. どのネットワークでも, すべての層をまとめて読んだ表と, 深さごとに読んだ表を作った. 表は全部で\nTables 枚になる(付録\ref{app:networks}).

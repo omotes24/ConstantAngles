@@ -1,0 +1,40 @@
+% app3.tex -- sets, estimates, fit
+\section{画像の集合}
+\label{app:sets}
+\subsection{大きな画像}
+\label{app:setslarge}
+OpenOOD v1.5~\cite{zhang2023openood}に含まれる ImageNet の検証画像, iNaturalist, NINCO, OpenImage-O, SSB-hard, Places365, Textures と, torchvision から取得できる FGVC-Aircraft, Caltech-101, Flowers-102, Food-101, Oxford-IIIT Pet, CelebA と, LSUN~\cite{yu2015lsun}の寝室, 橋, 教会, 塔の, \nSets 種類である. 画像は, 短いほうの辺を256画素に縮めてから, 中央の $256\times256$ 画素を切り出し, それぞれのネットワークの大きさに変えた. SSB-hard と CelebA は, 元の画像が小さいので広げてある. LSUN の画像は, 配布の時点で, 同じ方法で縮小され, 圧縮されている. 画像は無作為に選び, ImageNet, iNaturalist, NINCO, OpenImage-O, SSB-hard, Places365, Textures, CelebA は2\,000枚, 寝室は1\,500枚, ほかの8つは1\,000枚を使う. *印のネットワークでは, どの集合も1\,000枚とした.
+
+\subsection{小さな画像}
+\label{app:setssmall}
+$32\times32$ 画素では, CIFAR-10, CIFAR-100, SVHN, CelebA, Textures, TinyImageNet, $32\times32$ の ImageNet, LSUN を縮小の跡が残らないように作り直したもの, Places365, STL-10, Food-101, GTSRB, EuroSAT, Caltech-101, Flowers-102, Oxford-IIIT Pet, FGVC-Aircraft の\setsS 種類を使う. $64\times64$ 画素では, ImageNet の検証画像, iNaturalist, NINCO, OpenImage-O, SSB-hard などを加えた\setsM 種類を使う. どの集合からも, 最大で4\,000枚を選んだ.
+
+\subsection{壊し方}
+\label{app:broken}
+区画は, $32\times32$ 画素の画像を縦横8つずつに分けた, $4\times4$ 画素の正方形である. 壊し方は次の\nWays 通りで, 並べ替え方や乱数は, 画像ごとに選び直す.
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=1pt]
+\item 区画の並べ替えと, 区画の中の画素の並べ替えを, 両方行う.
+\item 画素の値を, 無作為な回転で混ぜる. 区画どうし, 区画の中の画素どうし, すべての画素どうしの3通り.
+\item 波の位相に, 白色雑音の画像の位相を足す. 画像全体と, 区画ごとの2通り.
+\item 区画ごとに, 2分の1の確率で, 明暗を反転する.
+\item 色の3つの軸を, 無作為に回転する. 画像ごとと, 区画ごとの2通り.
+\item 細部を表すハール変換の係数を, 並べ替える. または, 符号を無作為に変える.
+\end{itemize}
+CIFAR-10 などの9種類の集合と, その壊したものから, 108種類の集合を作った. すべての画素を混ぜた CelebA は, 無秩序とほとんど区別がつかず, 角度が決まらないので除いた.
+
+\section{推定}
+\label{app:noise}
+\paragraph{別の画像から求める.} 共分散行列は, 有限の枚数の画像から推定するので雑音をもつ. 同じ推定値を2回掛けると, 雑音の2乗が内積をかさ上げする. そこで, どの集合も画像を無作為に2つに分け, 内積の一方の因子を一方の半分から, もう一方の因子をもう一方の半分から求め, 入れ替えたものと平均する. 2つの半分には共通の画像がないので, 雑音は平均すると0になる. 集合の大きさ $\ov{X}{X}$ も, 同じように求める.
+
+\paragraph{雑音の大きさ.} 2つの半分の役割を入れ替えると, 内積の推定が2つできる. 平均した値の雑音の大きさは, 2つの差の半分から分かる. 本文の誤差と同じ目盛りで, 表の中央値は\noiseMed\%, 最大は\noiseMax\%だった.
+
+\section{行列と指数の求め方}
+\label{app:fit}
+行列の対数を $\Lm=\log\Mm$ と書く. $\Mm^{t}=\exp(t\,\Lm)$ であり, $\Lm$ に単位行列の定数倍を足しても, 対角成分をそろえたあとの表は変わらない. そこで, $\Lm$ の対角成分の平均を0にする. 表 $\Rm_1,\dots,\Rm_m$ に対して, 次の量を最も小さくする $\Lm$ と指数を求める.
+\begin{equation}
+\sum_{i=1}^{m}\frac{\lVert\norm{\exp(t_i\,\Lm)}-\Rm_i\rVert^2}{\lVert\mathbf{1}-\Rm_i\rVert^2}
+\label{eq:fit}
+\end{equation}
+$\mathbf{1}$ は, すべての成分が1の行列である. 大きさは, 異なる集合の組だけで測る. 分母は, どの表にも同じ重みを与えるためのものである. $\Lm$ は対称なら何でもよく, $\Mm$ の固有値は必ず正になる. 初めの値は, 表の対数の平均とし, 勾配は式から計算した. 選んだ係数や, 罰則の項はない. 指数の大きさは, 学習前のネットワーク(すべての層をまとめた表)の平均が1になるように決める. 1つのネットワークの指数を求めるときは, $\Lm$ を固定し, 異なる集合の組について, 差の2乗の和を最も小さくする.
+
+$\Lm$ の自由な数は152個(\nSets$\times$\nSets の対称行列から, 対角成分の平均を除いたもの), 指数は表の枚数だけある. 表の値は\nPoints 個なので, 1つの表あたりに使う数は, 平均で\perTable 個である.

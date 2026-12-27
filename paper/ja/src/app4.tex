@@ -1,0 +1,53 @@
+% app4.tex -- all results
+\section{すべての結果}
+\label{app:results}
+\subsection{大きな画像}
+\label{app:all}
+表\ref{tab:all}と表\ref{tab:before}に, 深さごとの結果をまとめる. 行列は, 同じ構造をもつネットワークを除いて求めた.
+\begin{table}[p]
+\caption{学習したネットワークの, すべての表の結果. 直線：行列の軸に沿った対数分散の相関と, 傾き(図\ref{fig:law}b). 雑音：測定の雑音を, 誤差と同じ目盛りで表したもの(\%). $*$ は, 法則を決めたあとに測ったもの.}
+\label{tab:all}
+\centering\fontsize{7.4}{8.7}\selectfont\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}[t]{@{}lcccccccc@{}}\toprule
+& & & & 説明 & & \multicolumn{2}{c}{直線} & \\\cmidrule(lr){7-8}
+ネットワーク & 深さ & 指数 & 相関 & (\%) & 誤差 & 相関 & 傾き & 雑音\\\midrule
+\inputrows{tab_all}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{学習前のネットワークの, すべての表の結果. 列の意味は表\ref{tab:all}と同じ.}
+\label{tab:before}
+\centering\fontsize{7.4}{8.7}\selectfont\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}[t]{@{}lcccccccc@{}}\toprule
+& & & & 説明 & & \multicolumn{2}{c}{直線} & \\\cmidrule(lr){7-8}
+ネットワーク & 深さ & 指数 & 相関 & (\%) & 誤差 & 相関 & 傾き & 雑音\\\midrule
+\inputrows{tab_before}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{小さな画像と, 壊した画像}
+\label{app:small}
+\begin{table}[htbp]
+\caption{小さな画像と, 壊した画像の結果. 指数は, それぞれの大きさで, 学習前のネットワークの平均を1とする. 壊した画像では, 集合を無作為に10組に分け, 予測する組の集合を除いて指数を決めた.}
+\label{tab:small}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+& \multicolumn{3}{c}{$64\times64$ 画素} & \multicolumn{3}{c}{$32\times32$ 画素} & \multicolumn{2}{c}{壊した画像}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+ネットワーク & 指数 & 説明(\%) & 誤差(\%) & 指数 & 説明(\%) & 誤差(\%) & 指数 & 説明(\%)\\\midrule
+\inputrows{tab_small}
+\bottomrule
+\end{tabular}
+\end{table}
+表\ref{tab:small}に, ネットワークごとの結果を示す. $32\times32$ 画素で最も合わないのは, CIFAR-10 の拡散モデル(\exSmin\%)と, ガウス分布の画像でクラスを当てる分類器である.
+
+\subsection{別の測り方}
+\label{app:other}
+関係の表を, 別の方法でも作った. 2つの集合から1枚ずつ画像を選び, 特徴のコサインの2乗を平均する. 共分散行列の対数を使わず, 無秩序も使わない. 大きな画像の\otherN つのネットワークで, 説明できた割合は\otherMin--\otherMax\%で, 本文の測り方より低い. 法則は, 無秩序からの離れとして測ったときに, 最もはっきり現れる.
+
+\subsection{1枚ごとの画像}
+\label{app:single}
+集合ではなく, 1枚ごとの画像どうしの関係でも, 同じことを調べた. 各集合から120枚, 合わせて2\,040枚の画像について, 特徴の内積の表を作る. 学習前の表と学習後の表の相関は, \oneRmin--\oneRmax しかない. 行列そのものが共有されていないので, 法則は成り立たない.
+
+それでも, 指数の跡は残る. 一方の表を何乗すると, 他方の表との相関が最も高くなるかを調べた. 学習前どうしの\onePairsA 通りでは, 中央値\oneA 乗(\oneAmin--\oneAmax)だった. 学習後どうしの\onePairsC 通りでは, 中央値\oneC 乗(\oneCmin--\oneCmax)だった. 学習前から学習後への\onePairsB 通りでは, 中央値\oneB 乗(\oneBmin--\oneBmax)だった. ただし, 学習後から学習前への変換では, 法則が成り立つなら2乗に近いはずだが, 中央値\oneD 乗(\oneDmin--\oneDmax)にしかならない. 一致の弱い2つの表では, 小さい指数のほうが相関を高めやすいからだと考えられる. 1枚ごとの画像の結果は, 法則の証拠には数えない.

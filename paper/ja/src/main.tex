@@ -1,0 +1,30 @@
+% Vision Networks Differ by One Exponent -- Japanese manuscript, preprint (style file: the official neurips_2026.sty, unmodified, with its option preprint)
+% build: latexmk main.tex  (latexmkrc: upLaTeX + upBibTeX + dvipdfmx).  Overleaf: Menu > Compiler > LaTeX.
+\documentclass[dvipdfmx,uplatex]{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\input{preamble}
+\input{numbers}
+\title{Vision Networks Differ by One Exponent}
+\author{Kotaro Omote\\Keio University\\\texttt{kotaro3150@keio.jp}\And Jin Nakazawa\\Keio University\\\texttt{jin.nakazawa@keio.jp}}
+\hypersetup{pdftitle={Vision Networks Differ by One Exponent},pdfauthor={Kotaro Omote, Jin Nakazawa}}
+\begin{document}
+\maketitle
+\begin{abstract}
+犬と猫の写真の集まりと, 教会の写真の集まりは, どれだけ似て見えるか. 答えは, ネットワークによって違う. 構造も, 学習の目的も, 学習したかどうかも違えば, 違い方はいくらでもありそうに思える. 本論文は, その違いが, たった1つの数であることを示す. \nSets 種類の画像の集合について, どれだけ似て見えるかを表にすると, どのネットワークの表も, 共通の1つの行列のべき乗になる. ネットワークによって変わるのは, 指数だけである. この法則は, 初めて使うネットワークが見る\nPairs 通りの関係を, 1つの数から言い当て, 違いの\exMed\%を説明する. 指数は, 何を学んだかを語る. 画像を元に戻すことを学んだネットワークでは, 学習前と同じ1のまま変わらない. 見分けることを学んだネットワークでは, 深い層ほど下がり, 1/2 に近づく. 学習前の CLIP の表の平方根をとるだけで, 学習後の CLIP の表に近いものが得られる. 性能の高いネットワークが互いに似てくるのは, 指数が近づくからである. コードは \url{https://github.com/omotes24/ConstantAngles} で利用できる.
+\end{abstract}
+\begin{contents}
+\tableofcontents
+\end{contents}
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+\par{\small\bibliographystyle{unsrtnat}\bibliography{refs}}
+\clearpage
+\input{appendix}
+\end{document}

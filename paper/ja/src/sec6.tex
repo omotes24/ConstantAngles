@@ -1,0 +1,41 @@
+% sec6.tex -- 6 指数は, 何を学んだかを表す
+\section{指数は, 何を学んだかを表す}
+\label{sec:exponent}
+\subsection{見分けることを学ぶと, 指数は下がる}
+\label{sec:depth}
+\begin{figure}[t]\centering
+\figinput{fig_depth}
+\caption{\textbf{深さと, 指数.} 灰色は学習前. 破線は, 学習前の平均である1と, 1/2. (a) 見分けることを学ぶネットワークでは, 深い層ほど指数が下がる. (b) 画像を作ることを学ぶネットワーク.}
+\label{fig:depth}
+\end{figure}
+図\ref{fig:depth}に, 深さごとの指数を示す. 学習前は, どのネットワークのどの深さでも, 1の近くにある(\tBeforeMin--\tBeforeMax). 学習したあとの指数は, 何を学んだかで分かれる.
+
+見分けることを学んだネットワークでは, 指数は深い層ほど下がる. CLIP では\tClipA から\tClipB へ, DINOv2 では\tDinoA から\tDinoB へ, Inception-v3 では\tIncA から\tIncB へ下がる. VGG16 で下がるのは最後の段だけで, \tVggB である. 構造も学習の目的も違う3つのネットワークの最後の層が, \tLastMin--\tLastMax という狭い範囲に集まる.
+
+画像を圧縮して元に戻すことを学んだ VAE では, どの深さでも指数は1に近い(\tVaeMin--\tVaeMax). 拡散モデルは, 2つの間にある. ノイズを除くには細部を写さなければならないが, 何が写っているかが分かれば, ノイズを除きやすい. 指数は, 最も深い層で, 教会の拡散モデルでは\tChurchB, ADM では\tAdmB まで下がる. DiT では, 中ほどのブロックで\tDitMin まで下がったあと, 最後のブロックで\tDitB に戻る. 拡散モデルの見分ける力は途中の層で最も高く, 出口に近づくと急に失われるという報告~\cite{yu2025repa}と, 同じ形である.
+
+命題\ref{prop:between}は, この違いに説明を与える. 画像を元に戻すには, 世界の関係をそのまま写せばよく, 指数は1のままでよい. 見分けるには, 集合を互いに離さなければならず, 指数は下がる. CLIP の損失は, 対応する画像と文を近づける力と, 対応しないものを離す力からなる. 2つの力の釣り合い~\cite{wang2020understanding}は, 写すことと見分けることの折り合いにあたる. 指数を測れば, ネットワークがどこで折り合いをつけたのかが分かる.
+
+\subsection{学習は, 平方根をとることに近い}
+\label{sec:root}
+\begin{figure}[t]\centering
+\figinput{fig_root}
+\caption{\textbf{学習前の表の平方根は, 学習後の表に近い.} 左から, 学習前の CLIP の関係の表, その平方根, 学習後の CLIP の関係の表. 並び順は図\ref{fig:table}cと同じ. 右は, 計算した関係と, 学習後の関係.}
+\label{fig:root}
+\end{figure}
+指数が1から1/2に近づくなら, 学習は, 表の平方根をとることに近いはずである. ほかのネットワークを使わずに, 学習前の CLIP の表だけから確かめた(図\ref{fig:root}). 学習前の表を, そのまま学習後の表とみなすと, 誤差は\rootAs\%になる. 平方根をとると, \rootErr\%に下がる. 何乗すれば最も近いかを探すと, \rootP 乗だった. DINOv2 では\rootPD 乗である(表\ref{tab:root}). Inception-v3 の最後の段は, 学習前の表のうち, どれから計算しても\rootPIMin--\rootPIMax 乗になる.
+\begin{table}[t]
+\caption{学習前の表を何乗すると, 学習後の表に近づくか. 誤差は\%.}
+\label{tab:root}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+& 最もよい & 説明できた & 最もよい & 平方根の & そのままの\\
+学習前 $\rightarrow$ 学習後 & 指数 & 割合(\%) & 指数の誤差 & 誤差 & 誤差\\\midrule
+\inputrows{tab_root}
+\bottomrule
+\end{tabular}
+\end{table}
+
+CLIP は, 4億組の画像と文を見て, 学習を終えた~\cite{radford2021clip}. 集合の関係に限れば, その結果の大部分は, 重みが乱数のときの表に, 平方根という1つの演算をするだけで得られる.
+
+1/2 は, 命題\ref{prop:between}では, 写すことと見分けることに同じ重みを置いた点である. 同じ値は, 情報の伝達からも出てくる. 雑音のある経路で, 信号の強さの総量が限られているとき, 元の信号を最もよく復元できる符号は, 分散が元の分散の平方根に比例するものである~\cite{lee1976optimal}. どちらの説明も, 1/2 が特別な値になりうることを示す. ただし, ネットワークがこれらの問題を解いていることの証明ではない.

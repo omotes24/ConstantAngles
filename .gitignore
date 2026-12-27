@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+code/measured/
+code/images/
+code/results/recomputed.json
